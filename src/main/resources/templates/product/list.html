@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Products List</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: #fff;
+            padding: 25px 35px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .top-link a {
+            text-decoration: none;
+            font-size: 16px;
+            background: #4CAF50;
+            color: white;
+            padding: 10px 14px;
+            border-radius: 6px;
+            transition: 0.2s;
+        }
+
+        .top-link a:hover {
+            background: #45a049;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        table th {
+            background: #007bff;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: bold;
+        }
+
+        table td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+            color: #333;
+        }
+
+        tr:hover {
+            background: #f1f7ff;
+        }
+
+        .actions a {
+            margin-right: 10px;
+            text-decoration: none;
+            padding: 6px 10px;
+            border-radius: 5px;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .edit-icon {
+            background: #ffc107;
+            color: #000;
+        }
+
+        .edit-icon:hover {
+            background: #e0a800;
+        }
+
+        .delete-icon {
+            background: #dc3545;
+            color: white;
+        }
+
+        .delete-icon:hover {
+            background: #c82333;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="top-link">
+        <a href="/products/create">+ Create New Product</a>
+    </div>
+    <h1>Products</h1>
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Description</th>
+            <th>Manufacturer</th>
+            <th>Action</th>
+        </tr>
+        <th:block th:each="product : ${products}">
+            <tr>
+                <td th:text="${product.name}"></td>
+                <td th:text="${product.price}"></td>
+                <td th:text="${product.description}"></td>
+                <td th:text="${product.manufacturer}"></td>
+                <td>
+                    <div class="actions">
+                        <a th:href="@{/products/update/__${product.id}__}" class="action-link edit-icon" title="Edit">Edit️</a>
+                        <a th:href="@{/products/delete/__${product.id}__}" class="action-link delete-icon" title="Delete">Delete️</a>
+                    </div>
+                </td>
+            </tr>
+        </th:block>
+    </table>
+</div>
+</body>
+</html>
